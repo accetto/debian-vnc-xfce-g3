@@ -36,7 +36,7 @@ Version: G3v9
 
 This GitHub repository contains resources and tools for building Docker images for headless working.
 
-The images are based on the current [Debian 13][docker-debian] and the previous [Debian 12][docker-debian] and [Debian 11][docker-debian] (DEPRECATED) and they include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
+The images are based on the current [Debian 13][docker-debian] and the previous [Debian 12][docker-debian] and they include [Xfce][xfce] desktop, [TigerVNC][tigervnc] server and [noVNC][novnc] client.
 The popular web browsers [Brave][brave], [Chromium][chromium] and [Firefox][firefox] are also included.
 
 This [User guide][this-user-guide] describes the images and how to use them.
@@ -116,7 +116,8 @@ Also the optional building parameter `--pull` has been introduced for both build
 It prevents builds from relying only on a possibly stale local base image.
 
 The images based on `Debian 11` have been deprecated in this version because of [Debian-11-LTS-end-of-life].
-They still can be built because the `Debian Snapshot Version` has been pinned in the Dockerfile, but the support for building them will be removed in some of the future releases.
+
+Remark: They have been removed in the release `26.12`.
 
 Please note that the project keeps evolving, so always check the [CHANGELOG][this-changelog] for the latest changes.
 

@@ -62,9 +62,9 @@ Usage: <script> <mode> <argument> [<optional-argument>]...
                   |(pull|update-gists|list|helper-help)
 <mode>         := (group|family)
 <blend>        := pivotal
-                  |(complete[-latest|-trixie|-bookworm|-bullseye|-13|-12|-11|-brave|-chromium|-firefox])
-                  |(latest|trixie|bookworm|bullseye|13|12|11[-brave|-chromium|-firefox])
-<parent-blend> := (complete)|(latest|trixie|bookworm|bullseye|13|12|11[-brave|-chromium|-firefox])
+                  |(complete[-latest|-trixie|-bookworm|-13|-12|-brave|-chromium|-firefox])
+                  |(latest|trixie|bookworm|13|12[-brave|-chromium|-firefox])
+<parent-blend> := (complete)|(latest|trixie|bookworm|13|12[-brave|-chromium|-firefox])
 <child-suffix> := depends on context, e.g. '-ver1|-ver2' (currently none supported)
 
 Group mode : All images are processed independently.
@@ -277,7 +277,6 @@ The following table illustrates the relations.
 | -------------- | -------- | --------- | --------- |
 | 13             | latest   | 13        | trixie    |
 | 12             | bookworm | 12        |           |
-| 11             | bullseye | 11        |           |
 
 For example, the following command line groups are functional equivalents:
 
@@ -293,12 +292,12 @@ For example, the following command line groups are functional equivalents:
 ./ci-builder.sh list group complete-13
 
 ### Group 3
-./ci-builder.sh list group bullseye
-./ci-builder.sh list group 11
+./ci-builder.sh list group bookworm
+./ci-builder.sh list group 12
 
 ### Group 4
-./ci-builder.sh list group complete-bullseye
-./ci-builder.sh list group complete-11
+./ci-builder.sh list group complete-bookworm
+./ci-builder.sh list group complete-12
 ```
 
 ### Log processing

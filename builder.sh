@@ -46,7 +46,7 @@ This script can:
 
 Usage: $0 <blend> <command> [<docker-cli-options>]
 
-blend   := (latest|trixie|bookworm|bullseye|13|12|11)[-brave|-chromium|-firefox])
+blend   := (latest|trixie|bookworm|13|12)[-brave|-chromium|-firefox])
 command := (all|all-no-push)|(pre_build|build|push|post_push|cache)
 
 The <docker-cli-options> (e.g. '--no-cache', '--target' or '--pull') are passed to the Docker CLI commands used internally.

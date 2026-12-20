@@ -6,6 +6,12 @@
 
 ***
 
+### Release 26.12
+
+This is a maintenance release, which removes the resources for building the images based on `Debian 11 (bullseye)`.
+
+- The `Debian 11 (bullseye)` images on the **Docker Hub** will not be updated any more and the current ones will be removed in the near future.
+
 ### Release 26.11
 
 This is a maintenance release, bringing just a minor non-critical update.
