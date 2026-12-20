@@ -107,9 +107,9 @@ Usage: <script> <mode> <argument> [<optional-argument>]...
                   |(pull|update-gists|list|helper-help)
 <mode>         := (group|family)
 <blend>        := pivotal
-                  |(complete[-latest|-trixie|-bookworm|-bullseye|-13|-12|-11|-brave|-chromium|-firefox])
-                  |(latest|trixie|bookworm|bullseye|13|12|11[-brave|-chromium|-firefox])
-<parent-blend> := (complete)|(latest|trixie|bookworm|bullseye|13|12|11[-brave|-chromium|-firefox])
+                  |(complete[-latest|-trixie|-bookworm|-13|-12|-brave|-chromium|-firefox])
+                  |(latest|trixie|bookworm|13|12[-brave|-chromium|-firefox])
+<parent-blend> := (complete)|(latest|trixie|bookworm|13|12[-brave|-chromium|-firefox])
 <child-suffix> := depends on context, e.g. '-ver1|-ver2' (currently none supported)
 
 Group mode : All images are processed independently.
@@ -319,19 +319,19 @@ main() {
             pivotal)
 
                 clear_log
-                build_group "${command}" "latest" "bookworm" "bullseye" \
-                    "latest-firefox" "bookworm-firefox" "bullseye-firefox" \
-                    "latest-brave" "bookworm-brave" "bullseye-brave" \
-                    "latest-chromium" "bookworm-chromium" "bullseye-chromium"
+                build_group "${command}" "latest" "bookworm" \
+                    "latest-firefox" "bookworm-firefox" \
+                    "latest-brave" "bookworm-brave" \
+                    "latest-chromium" "bookworm-chromium"
                 ;;
 
             complete)
 
                 clear_log
-                build_group "${command}" "latest" "bookworm" "bullseye" \
-                    "latest-firefox" "bookworm-firefox" "bullseye-firefox" \
-                    "latest-brave" "bookworm-brave" "bullseye-brave" \
-                    "latest-chromium" "bookworm-chromium" "bullseye-chromium"
+                build_group "${command}" "latest" "bookworm" \
+                    "latest-firefox" "bookworm-firefox" \
+                    "latest-brave" "bookworm-brave" \
+                    "latest-chromium" "bookworm-chromium"
                 ;;
 
             complete-latest | complete-13)
@@ -352,37 +352,29 @@ main() {
                 build_group "${command}" "bookworm" "bookworm-firefox" "bookworm-brave" "bookworm-chromium"
                 ;;
 
-            complete-bullseye | complete-11)
-
-                clear_log
-                build_group "${command}" "bullseye" "bullseye-firefox" "bullseye-brave" "bullseye-chromium"
-                ;;
-
             complete-brave)
 
                 clear_log
-                build_group "${command}" "latest-brave" "bookworm-brave" "bullseye-brave"
+                build_group "${command}" "latest-brave" "bookworm-brave"
                 ;;
 
             complete-chromium)
 
                 clear_log
-                build_group "${command}" "latest-chromium" "bookworm-chromium" "bullseye-chromium"
+                build_group "${command}" "latest-chromium" "bookworm-chromium"
                 ;;
 
             complete-firefox)
 
                 clear_log
-                build_group "${command}" "latest-firefox" "bookworm-firefox" "bullseye-firefox"
+                build_group "${command}" "latest-firefox" "bookworm-firefox"
                 ;;
 
             latest | latest-brave | latest-chromium | latest-firefox | \
                 trixie | trixie-brave | trixie-chromium | trixie-firefox | \
                 bookworm | bookworm-brave | bookworm-chromium | bookworm-firefox | \
-                bullseye | bullseye-brave | bullseye-chromium | bullseye-firefox | \
                 13 | 13-brave | 13-chromium | 13-firefox | \
-                12 | 12-brave | 12-chromium | 12-firefox | \
-                11 | 11-brave | 11-chromium | 11-firefox )
+                12 | 12-brave | 12-chromium | 12-firefox )
 
                 clear_log
                 build_group "${command}" "${subject}" $@
@@ -421,10 +413,8 @@ main() {
             latest | latest-brave | latest-chromium | latest-firefox | \
             trixie | trixie-brave | trixie-chromium | trixie-firefox | \
             bookworm | bookworm-brave | bookworm-chromium | bookworm-firefox | \
-            bullseye | bullseye-chromium | bullseye-firefox | \
             13 | 13-brave | 13-chromium | 13-firefox | \
-            12 | 12-brave | 12-chromium | 12-firefox | \
-            11 | 11-brave | 11-chromium | 11-firefox )
+            12 | 12-brave | 12-chromium | 12-firefox )
 
                 clear_log
                 build_family "${command}" "${subject}" $@
