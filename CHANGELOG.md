@@ -6,6 +6,12 @@
 
 ***
 
+### Release 26.12.1
+
+This is a maintenance release bringing the following improvements:
+
+- `hooks/release_of` now saves an unexpected `curl` response into the file `scrap_release_of.log`, which will be cleared by the script `builder.sh` whenever the builder log is cleared. The file is always created and it can be empty if there have been no failures.
+
 ### Release 26.12
 
 This is a maintenance release, which removes the resources for building the images based on `Debian 11 (bullseye)`.
